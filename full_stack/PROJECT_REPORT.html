@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SentinelGate Project Report</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            background-color: #ffffff;
+        }
+        h1, h2, h3, h4 {
+            color: #0f172a;
+            font-weight: 700;
+        }
+        h1 {
+            font-size: 2.2em;
+            color: #1e3a8a;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 8px;
+            margin-top: 40px;
+        }
+        h2 {
+            font-size: 1.6em;
+            color: #2563eb;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 6px;
+            margin-top: 35px;
+        }
+        h3 {
+            font-size: 1.2em;
+            color: #0f172a;
+            margin-top: 25px;
+        }
+        p, li {
+            font-size: 1.05em;
+            color: #334155;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.95em;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.9em;
+            margin: 20px 0;
+            border: 1px solid #1e293b;
+        }
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+        .title-container {
+            text-align: center;
+            border-bottom: 2px double #cbd5e1;
+            padding-bottom: 30px;
+            margin-bottom: 45px;
+        }
+        .title-container h1 {
+            border-bottom: none;
+            margin-top: 10px;
+            font-size: 2.8em;
+        }
+        .title-container p {
+            font-size: 1.2em;
+            color: #64748b;
+            margin-top: 5px;
+        }
+        .math-block {
+            background-color: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-style: italic;
+            font-family: 'Georgia', serif;
+            font-size: 1.1em;
+            color: #0f172a;
+        }
+        @media print {
+            body {
+                padding: 0;
+                max-width: 100%;
+            }
+            h1, h2, h3 {
+                page-break-after: avoid;
+            }
+            tr {
+                page-break-inside: avoid;
+            }
+            table {
+                page-break-inside: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="title-container">
+        <h1>SENTINELGATE BORDER INTELLIGENCE</h1>
+        <p>System Architecture, Database Schema, and Technical Features Report</p>
+    </div>
+
+    <h2>1. Executive Summary</h2>
+    <p><strong>SentinelGate Border Intelligence</strong> is a state-of-the-art government-themed immigration compliance terminal and passenger check-in system. Modeled after modern digital identity frameworks such as <strong>DigiYatra</strong>, the application provides a secure, automated pathway for passengers to register, link upcoming flight journeys, declare travel credentials, and perform real-time facial biometric self-verification.</p>
+    <p>For border security officers, the terminal delivers global threat alerts, automated risk indexing, an interactive geospatial flight path radar, and an immutable blockchain ledger audit log to verify passenger history without temper vulnerability.</p>
+
+    <h2>2. Technical Stack (Software Architecture)</h2>
+    <p>The project utilizes a decoupled, serverless architecture optimized for real-time compliance tracking, client-side neural face calculations, and secure data storage:</p>
+    <ul>
+        <li><strong>Front-End Framework</strong>: <code>Next.js 16.x</code> (App Router architecture with Turbopack compilation).</li>
+        <li><strong>Programming Languages</strong>: <code>TypeScript</code> (strict type-safe interface hooks) and <code>JavaScript</code> (ES6+).</li>
+        <li><strong>Database Management System (DBMS)</strong>: <code>Google Cloud Firebase Firestore</code> (NoSQL Document database providing real-time data sync).</li>
+        <li><strong>Identity & Authentication Provider</strong>: <code>Firebase Authentication</code> (Email & Password provider configuration).</li>
+        <li><strong>Facial Recognition Suite</strong>: <code>face-api.js</code> (Neural network model executing client-side face detection, 68-point landmark mapping, and 128-float biometric descriptor match using SSD MobileNet V1).</li>
+        <li><strong>Geospatial Tracking</strong>: <code>React Simple Maps</code> &amp; <code>World Atlas TopoJSON</code> (Client-side rendering of global flight vector trajectories).</li>
+        <li><strong>Data Visualization</strong>: <code>Chart.js</code> &amp; <code>react-chartjs-2</code> (Real-time risk distribution ratios).</li>
+        <li><strong>Cryptographic Layer</strong>: <code>CryptoJS-like SHA-256 logic</code> (Immutable chain hashing).</li>
+        <li><strong>Styling &amp; Theming</strong>: <code>TailwindCSS</code> with custom responsive layout models and military-style radar animation modules.</li>
+    </ul>
+
+    <h2>3. Database Design &amp; Firestore Schema (DBMS)</h2>
+    <p>To satisfy the requirements of a multi-table database system, the application is structured around <strong>five distinct Firestore collections</strong> (modeled as SQL tables in standard relational paradigms). These tables represent the data core of the application:</p>
+
+    <h3>Table/Collection 1: <code>users</code></h3>
+    <p><strong>Purpose</strong>: Stores individual passenger profiles created upon user signup. Holds contact, travel, and registration details.</p>
+    <p><strong>Document Key</strong>: Firebase Authentication User UID (<code>auth.currentUser.uid</code>)</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Field Name</th>
+                <th>Firestore Data Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>name</code></td>
+                <td><code>string</code></td>
+                <td>Full legal name (forced to UPPERCASE)</td>
+            </tr>
+            <tr>
+                <td><code>email</code></td>
+                <td><code>string</code></td>
+                <td>Login email address (forced to lowercase)</td>
+            </tr>
+            <tr>
+                <td><code>phone</code></td>
+                <td><code>string</code></td>
+                <td>Contact phone number (localized to Indian <code>+91</code> format)</td>
+            </tr>
+            <tr>
+                <td><code>dob</code></td>
+                <td><code>string</code></td>
+                <td>Passenger Date of Birth (YYYY-MM-DD format)</td>
+            </tr>
+            <tr>
+                <td><code>passport</code></td>
+                <td><code>string</code></td>
+                <td>Passport identification number (uppercase alphanumeric)</td>
+            </tr>
+            <tr>
+                <td><code>flightNo</code></td>
+                <td><code>string</code></td>
+                <td>Current upcoming flight code (e.g. AI-302, SG-101)</td>
+            </tr>
+            <tr>
+                <td><code>country</code></td>
+                <td><code>string</code></td>
+                <td>Citizenship country (linked to base risk profile)</td>
+            </tr>
+            <tr>
+                <td><code>verified</code></td>
+                <td><code>boolean</code></td>
+                <td>Flag indicating whether facial biometric selfie scan was cleared</td>
+            </tr>
+            <tr>
+                <td><code>risk</code></td>
+                <td><code>number</code></td>
+                <td>Dynamically assessed profile risk percentage (0 to 100)</td>
+            </tr>
+            <tr>
+                <td><code>createdAt</code></td>
+                <td><code>string (ISO Date)</code></td>
+                <td>Timestamp when the user profile was registered</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Table/Collection 2: <code>travelers</code></h3>
+    <p><strong>Purpose</strong>: Records every processed border crossing event (whether completed via passenger self-check, manual officer addition, or OCR scan). Used to render the command map and recent crossings.</p>
+    <p><strong>Document Key</strong>: Auto-generated Firestore UUID</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Field Name</th>
+                <th>Firestore Data Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>name</code></td>
+                <td><code>string</code></td>
+                <td>Full traveler name</td>
+            </tr>
+            <tr>
+                <td><code>passport</code></td>
+                <td><code>string</code></td>
+                <td>Passport identification number</td>
+            </tr>
+            <tr>
+                <td><code>country</code></td>
+                <td><code>string</code></td>
+                <td>Country of origin</td>
+            </tr>
+            <tr>
+                <td><code>risk</code></td>
+                <td><code>number</code></td>
+                <td>Calculated risk index</td>
+            </tr>
+            <tr>
+                <td><code>lat</code></td>
+                <td><code>number</code></td>
+                <td>Latitude coordinate of traveler origin (for mapping)</td>
+            </tr>
+            <tr>
+                <td><code>lng</code></td>
+                <td><code>number</code></td>
+                <td>Longitude coordinate of traveler origin (for mapping)</td>
+            </tr>
+            <tr>
+                <td><code>verified</code></td>
+                <td><code>boolean</code></td>
+                <td>Verification check status flag</td>
+            </tr>
+            <tr>
+                <td><code>note</code></td>
+                <td><code>string</code></td>
+                <td>Clearance remarks (e.g., "Biometrically self-verified", watchlist alert details)</td>
+            </tr>
+            <tr>
+                <td><code>createdAt</code></td>
+                <td><code>string (ISO Date)</code></td>
+                <td>Timestamp of border crossing event</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Table/Collection 3: <code>threats</code></h3>
+    <p><strong>Purpose</strong>: Captures and alerts officers to high-risk border crossing attempts (automatically populated whenever a traveler's risk exceeds a critical threshold of <code>70%</code>).</p>
+    <p><strong>Document Key</strong>: Auto-generated Firestore UUID</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Field Name</th>
+                <th>Firestore Data Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>name</code></td>
+                <td><code>string</code></td>
+                <td>Flagged traveler name</td>
+            </tr>
+            <tr>
+                <td><code>passport</code></td>
+                <td><code>string</code></td>
+                <td>Flagged passport identifier</td>
+            </tr>
+            <tr>
+                <td><code>risk</code></td>
+                <td><code>number</code></td>
+                <td>Risk index rating (&gt;=70)</td>
+            </tr>
+            <tr>
+                <td><code>note</code></td>
+                <td><code>string</code></td>
+                <td>Explanatory note (e.g., watchlist match notes)</td>
+            </tr>
+            <tr>
+                <td><code>time</code></td>
+                <td><code>string (Time)</code></td>
+                <td>Logged time of threat occurrence</td>
+            </tr>
+            <tr>
+                <td><code>createdAt</code></td>
+                <td><code>string (ISO Date)</code></td>
+                <td>Complete Firestore timestamp</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Table/Collection 4: <code>audit_logs</code> (Blockchain Mirror)</h3>
+    <p><strong>Purpose</strong>: Stores a duplicate of the custom cryptographic blockchain ledger blocks. This acts as an audit trail of crossings that can be compared against the local chain state to detect data manipulation.</p>
+    <p><strong>Document Key</strong>: Auto-generated Firestore UUID</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Field Name</th>
+                <th>Firestore Data Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>index</code></td>
+                <td><code>number</code></td>
+                <td>Block number inside the ledger chain</td>
+            </tr>
+            <tr>
+                <td><code>timestamp</code></td>
+                <td><code>string (ISO Date)</code></td>
+                <td>Block mining timestamp</td>
+            </tr>
+            <tr>
+                <td><code>hash</code></td>
+                <td><code>string (SHA-256)</code></td>
+                <td>Cryptographic hash unique to this block</td>
+            </tr>
+            <tr>
+                <td><code>previousHash</code></td>
+                <td><code>string (SHA-256)</code></td>
+                <td>Hash link to the preceding block</td>
+            </tr>
+            <tr>
+                <td><code>event</code></td>
+                <td><code>string</code></td>
+                <td>Border operation event type (e.g., "TRAVELER_SELF_VERIFY")</td>
+            </tr>
+            <tr>
+                <td><code>name</code></td>
+                <td><code>string</code></td>
+                <td>Associated traveler name</td>
+            </tr>
+            <tr>
+                <td><code>passport</code></td>
+                <td><code>string</code></td>
+                <td>Associated passport identifier</td>
+            </tr>
+            <tr>
+                <td><code>riskScore</code></td>
+                <td><code>number</code></td>
+                <td>Associated risk assessment index</td>
+            </tr>
+            <tr>
+                <td><code>createdAt</code></td>
+                <td><code>string (ISO Date)</code></td>
+                <td>Time block was recorded in database</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Table/Collection 5: <code>watchlist</code></h3>
+    <p><strong>Purpose</strong>: Holds high-priority targets flagged by national and international agencies (Interpol, VIP flags). Initialized automatically with default records if Firestore detects an empty watchlist.</p>
+    <p><strong>Document Key</strong>: Auto-generated Firestore UUID</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Field Name</th>
+                <th>Firestore Data Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>name</code></td>
+                <td><code>string</code></td>
+                <td>Name of flagged watchlist entity</td>
+            </tr>
+            <tr>
+                <td><code>passport</code></td>
+                <td><code>string</code></td>
+                <td>Target passport identifier</td>
+            </tr>
+            <tr>
+                <td><code>reason</code></td>
+                <td><code>string</code></td>
+                <td>Criminal or flag reason details (e.g., "Interpol Red Notice")</td>
+            </tr>
+            <tr>
+                <td><code>riskScore</code></td>
+                <td><code>number</code></td>
+                <td>Fixed watchlist risk value (default <code>100</code> for high risk)</td>
+            </tr>
+            <tr>
+                <td><code>createdAt</code></td>
+                <td><code>string (ISO Date)</code></td>
+                <td>Time entry was created</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. Algorithmic Risk Assessment Model</h2>
+    <p>The system uses an automated risk scoring model to compute border security thresholds. The score is evaluated using the following mathematical formula:</p>
+    <div class="math-block">
+        Final Risk Score = (0.5 * Country Risk) + (0.3 * Passport Pattern Risk) + (0.2 * Watchlist Risk)
+    </div>
+    <ol>
+        <li><strong>Country Risk (50%)</strong>: Mapped coordinates lookup. Custom penalties are applied to designated high-risk conflict zones or internationally sanctioned countries (adds +50 to base country risk).</li>
+        <li><strong>Passport Pattern Risk (30%)</strong>: Verifies document syntax. Passports must follow standard formatting (<code>^[A-Z][0-9]{7}$</code>). Invalid formats add +80; duplicate active passports on flight pathways add +50 penalty.</li>
+        <li><strong>Watchlist Risk (20%)</strong>: Binary check. Returns <code>100</code> if the name/passport matches a record inside the <code>watchlist</code> Firestore collection, else <code>0</code>.</li>
+    </ol>
+
+    <h2>5. Security &amp; Verification Features</h2>
+
+    <h3>A. Real-Time Neural Facial Recognition (FRS)</h3>
+    <p>Runs neural network inference locally inside the passenger's browser utilizing <code>face-api.js</code>. The camera streams live frames into a canvas overlay executing facial landmark extraction. The generated landmark descriptor is cryptographically compared (Euclidean Distance calculation) against target high-risk profiles loaded locally. If the distance evaluates below <code>0.55</code>, a biometric match is triggered (Risk index automatically updates to 100). If no match is found, the user profile is updated to <code>verified: true</code> in Firestore.</p>
+
+    <h3>B. Machine-Readable Passport OCR Scanner</h3>
+    <p>Allows users to upload a PNG/JPG scan of their passport document. It connects to a local Flask python scanning route (<code>/scan</code>). If the OCR server is offline, it executes a mock parsing fail-safe that extracts user info from the active <code>currentUserProfile</code> to avoid interrupting demo evaluations.</p>
+
+    <h3>C. Cryptographic Blockchain Audit Ledger</h3>
+    <p>Every check-in mines a new block linking to the previous block's SHA-256 hash. If an attacker deletes or edits a record inside Firestore <code>travelers</code>, the link hashes in the blockchain audit ledger will break, triggering warning flags for security officers.</p>
+
+    <h3>D. DigiYatra-Inspired Passenger Dashboard</h3>
+    <p>Requires only Name, Phone, Email, and Password on sign up. Passengers can add or modify passport ID, Date of Birth, Citizenship, and Flight Number inline directly inside the dashboard card elements. It also supports <strong>Link New Journey</strong> to reset the PNR state for multiple trips.</p>
+
+    <h3>E. Officer Dossier Inspector</h3>
+    <p>An advanced inspector interface for security agents. Clicking on a traveler row retrieves their complete identity data from Firestore (dob, contact, email, blockchain blocks) and aggregates it inside a premium inspection overlay modal.</p>
+
+</body>
+</html>
